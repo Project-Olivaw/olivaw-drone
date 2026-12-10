@@ -1,0 +1,21 @@
+[package]
+name = "drone-core"
+description = "The flight controller's brain, hardware-free: arming and failsafe state machine around the estimator, the control loops and the mixer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+drone-params.workspace = true
+drone-control.workspace = true
+drone-proto.workspace = true
+drone-imu.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -144,15 +144,15 @@ telemetry_hz = 50
 loop_delay_ms = 5.0                 # [design] DLPF 2.8 ms + one loop period 2 ms; rounded up. Used for the margins
 rate_crossover_rad_s = 40.0         # [design] roll and pitch rate loops
 yaw_crossover_rad_s = 10.0          # [design] yaw has a fifth of the authority
-angle_bandwidth_ratio = 4.0         # [design] angle loop crossover = rate crossover / this
-integral_ratio = 5.0                # [design] PI corner = crossover / this
+angle_bandwidth_ratio = 5.0         # [design] angle loop crossover = rate crossover / this
+integral_ratio = 8.0                # [design] PI corner = crossover / this
 derivative_filter_hz = 40.0         # [design] first-order filter on the D term
 max_angle_deg = 25.0                # [design] largest roll or pitch setpoint
 max_rate_dps = 400.0                # [design] rate setpoint limit out of the angle loop
 max_yaw_rate_dps = 180.0
 max_angular_accel_rad_s2 = 250.0    # [design] output limit of a rate loop
 max_yaw_accel_rad_s2 = 40.0
-mahony_kp = 1.0                     # [design] accelerometer correction: time constant 1 / kp seconds
+mahony_kp = 0.4                     # [design] accelerometer correction: time constant 1 / kp seconds
 mahony_ki = 0.05                    # [design] gyro bias learning
 accel_trust_band_g = 0.25           # [design] ignore the accelerometer when | |a| - 1 g | is larger than this
 phase_margin_min_deg = 45.0         # [design] sim/tests fail under this, also with the motor constant off by 50 percent

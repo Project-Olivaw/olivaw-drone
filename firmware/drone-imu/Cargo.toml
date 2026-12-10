@@ -1,0 +1,16 @@
+[package]
+name = "drone-imu"
+description = "MPU-6050 family driver over embedded-hal-async I2C, raw counts to body-frame units"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+embedded-hal-async.workspace = true
+drone-params.workspace = true
+
+[lints]
+workspace = true
