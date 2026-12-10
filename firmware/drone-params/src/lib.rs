@@ -3,7 +3,11 @@
 //! the mixer allocation, limits, pins. Nothing here was measured on the real kit yet: see the
 //! `[measure]` tags in `hardware/params.toml`.
 #![no_std]
-#![allow(clippy::unreadable_literal, clippy::excessive_precision, clippy::approx_constant)]
+#![allow(
+    clippy::unreadable_literal,
+    clippy::excessive_precision,
+    clippy::approx_constant
+)]
 
 /// Robot name.
 pub const ROBOT_NAME: &str = "Olivaw Drone";
@@ -62,7 +66,7 @@ pub const MAX_YAW_RATE_RAD_S: f32 = 3.14159265;
 /// Output limit of the roll and pitch rate loops, rad/s^2.
 pub const MAX_ANGULAR_ACCEL_RAD_S2: f32 = 250.0;
 /// Output limit of the yaw rate loop, rad/s^2.
-pub const MAX_YAW_ACCEL_RAD_S2: f32 = 40.0;
+pub const MAX_YAW_ACCEL_RAD_S2: f32 = 15.0;
 /// Mahony proportional gain, 1/s.
 pub const MAHONY_KP: f32 = 0.4;
 /// Mahony integral gain, 1/s^2.

@@ -47,7 +47,11 @@ def render(p: Params) -> str:
 //! the mixer allocation, limits, pins. Nothing here was measured on the real kit yet: see the
 //! `[measure]` tags in `hardware/params.toml`.
 #![no_std]
-#![allow(clippy::unreadable_literal, clippy::excessive_precision, clippy::approx_constant)]
+#![allow(
+    clippy::unreadable_literal,
+    clippy::excessive_precision,
+    clippy::approx_constant
+)]
 
 /// Robot name.
 pub const ROBOT_NAME: &str = "{p["robot"]["name"]}";
