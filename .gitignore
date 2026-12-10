@@ -1,0 +1,19 @@
+.DS_Store
+# Python
+sim/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+sim/out/
+# Rust
+firmware/target/
+firmware/target-xtensa/
+# Video
+video/node_modules/
+# Editors
+.idea/
+.vscode/
+*.swp
+# Secrets
+.env
