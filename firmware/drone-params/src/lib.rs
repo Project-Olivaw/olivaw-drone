@@ -137,6 +137,8 @@ pub const I2C_SDA_GPIO: u8 = 11;
 pub const I2C_SCL_GPIO: u8 = 10;
 /// LEDs: red, green, blue.
 pub const LED_GPIO: [u8; 3] = [8, 9, 7];
+/// True if a high level lights an LED.
+pub const LEDS_ACTIVE_HIGH: bool = true;
 /// Battery divider.
 pub const VBAT_ADC_GPIO: u8 = 2;
 /// Motor PWM frequency.

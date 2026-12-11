@@ -181,6 +181,8 @@ pub const I2C_SDA_GPIO: u8 = {pins["i2c_sda_gpio"]};
 pub const I2C_SCL_GPIO: u8 = {pins["i2c_scl_gpio"]};
 /// LEDs: red, green, blue.
 pub const LED_GPIO: [u8; 3] = [{pins["led_red_gpio"]}, {pins["led_green_gpio"]}, {pins["led_blue_gpio"]}];
+/// True if a high level lights an LED.
+pub const LEDS_ACTIVE_HIGH: bool = {str(pins["leds_active_high"]).lower()};
 /// Battery divider.
 pub const VBAT_ADC_GPIO: u8 = {pins["vbat_adc_gpio"]};
 /// Motor PWM frequency.

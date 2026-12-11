@@ -120,6 +120,7 @@ imu_int_gpio = 12                   # not used: the loop polls
 led_red_gpio = 8
 led_green_gpio = 9
 led_blue_gpio = 7
+leds_active_high = true             # [measure] not read from the schematic; if the LEDs look inverted, flip this
 vbat_adc_gpio = 2
 
 [imu]
