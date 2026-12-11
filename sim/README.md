@@ -1,14 +1,16 @@
-# drone-sim
+# Simulator, controller design and bench ground station
 
-The model the Olivaw Drone's flight controller was designed on. Python 3.12 with uv.
+Python 3.12 with uv. See [`docs/09-simulation.md`](../docs/09-simulation.md).
 
 ```sh
-uv run drone design        # gains and stability margins, from hardware/params.toml
-uv run drone codegen       # writes firmware/drone-params/src/lib.rs
-uv run drone fixtures      # writes fixtures/*.json (protocol frames, mixer cases)
-uv run drone fly           # closed-loop scenarios with the firmware's own core in the loop; plots in out/
-uv run drone link --help   # talk to the real drone over Wi-Fi UDP (monitor, motor test, rig step)
-uv run pytest              # everything; -k "not sitl" skips the tests that build the Rust core
+uv sync
+uv run drone design            # gains and margins from hardware/params.toml
+uv run drone codegen           # firmware/drone-params/src/lib.rs
+uv run drone fixtures          # fixtures/proto.json, fixtures/mixer.json
+uv run drone check             # fail if either is stale
+uv run drone report --plots    # closed-loop scenarios against the firmware core
+uv run drone gcs monitor       # the real drone, on its Wi-Fi: telemetry only
+uv run pytest && uv run ruff check .
 ```
 
-Guide: [`docs/02-simulate.md`](../docs/02-simulate.md). Maths: [`docs/derivations/`](../docs/derivations/).
+Everything here runs on guessed parameters until the kit is measured.
