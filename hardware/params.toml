@@ -69,7 +69,7 @@ mass_g = 5.0                        # [measure] one motor on a 0.01 g scale. Typ
 mount_mass_g = 1.0                  # [measure] PCB foot pieces and rubber ring per motor
 time_constant_s = 0.040             # [measure] thrust response to a duty step. Guess from similar coreless motors;
                                     #   identify it on the tether rig (docs/06-tuning.md)
-max_thrust_n = 0.25                 # [measure] one motor, full duty, 3.7 V. Guess. Thrust stand: docs/07-thrust-stand.md
+max_thrust_n = 0.25                 # [measure] one motor, full duty, 3.7 V. Guess. Thrust stand: docs/06-tuning.md
 thrust_linear_fraction = 0.4        # [measure] thrust / max = a*d + (1 - a)*d^2 with d = duty; a from the thrust stand fit
 torque_to_thrust_m = 0.006          # [measure] yaw reaction torque per newton of thrust. Guess for a 55 mm propeller;
                                     #   identify from a yaw-rate step on a string (docs/06-tuning.md)
