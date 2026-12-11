@@ -4,6 +4,7 @@
 
 01-motor-layout: the board from above: which motor is which, which way it turns, which GPIO.
 02-wiring: what is connected to what on the board, and the switch lead you add to the battery.
+03-switch-lead: how to make that lead from two PH 2.0 connector sets and a switch.
 The board is bought assembled: nothing here is soldered by you except the four motors and the
 switch lead. Every GPIO number is Espressif's and is [measure] on a clone until docs/05 is done.
 """
@@ -17,8 +18,8 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 HERE = Path(__file__).resolve().parent
 P = tomllib.loads((HERE.parent / "params.toml").read_text())
@@ -144,6 +145,31 @@ def wiring() -> None:
     save(fig, "02-wiring")
 
 
+def switch_lead() -> None:
+    fig, ax = plt.subplots(figsize=(12, 4.2))
+    box(ax, 0.2, 1.2, 2.0, 1.6, "1S LiPo", ["its own plug"], color=C["power"])
+    box(ax, 3.0, 1.2, 1.5, 1.6, "socket", ["PH 2.0, from", "a connector set"], color="#495057")
+    box(ax, 6.2, 2.3, 2.0, 1.3, "SWITCH", ["5 A or more"], color="#f4a261", text=C["text"])
+    box(ax, 9.9, 1.2, 1.5, 1.6, "plug", ["PH 2.0, from", "a connector set"], color="#495057")
+    box(ax, 12.2, 1.2, 2.2, 1.6, "board", ["battery header"], color=C["board"])
+    wire(ax, [(2.2, 2.0), (3.0, 2.0)], C["gnd"])
+    wire(ax, [(11.4, 2.0), (12.2, 2.0)], C["gnd"])
+    wire(ax, [(4.5, 2.45), (5.3, 2.45), (5.3, 2.95), (6.2, 2.95)], C["power"])
+    wire(ax, [(8.2, 2.95), (9.1, 2.95), (9.1, 2.45), (9.9, 2.45)], C["power"])
+    wire(ax, [(4.5, 1.55), (9.9, 1.55)], C["gnd"])
+    ax.text(7.2, 3.85, "positive (+) wire: cut it, solder the switch in, insulate both joints", ha="center", fontsize=10, color=C["power"])
+    ax.text(7.2, 1.15, "negative (-) wire: straight through", ha="center", fontsize=10, color=C["gnd"])
+    ax.text(7.2, 0.35, "Keep it under 15 cm in all. Check with a multimeter that + reaches + and - reaches - "
+                       "before the board is ever connected:\nPH 2.0 leads are not all wired the same way round.",
+            ha="center", fontsize=9.5, color=C["text"])
+    ax.set_title("The switch lead: the way to cut power that does not depend on the firmware", fontsize=11)
+    ax.set_xlim(0, 14.6)
+    ax.set_ylim(0, 4.3)
+    ax.axis("off")
+    save(fig, "03-switch-lead")
+
+
 if __name__ == "__main__":
     motor_layout()
     wiring()
+    switch_lead()
